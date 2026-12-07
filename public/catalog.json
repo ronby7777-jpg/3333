@@ -28,10 +28,10 @@
   "lessons": [
     {
       "id": "work",
-      "title": "揪同事來聚餐",
+      "title": "茶水間道謝",
       "category": "職場日常",
       "minutes": 3,
-      "scenario": "午休前，邀同事一起去聚餐。",
+      "scenario": "同事幫了你一個忙。聽錄音中的第一句，這句在說什麼？",
       "phrases": [
         {
           "id": "audio-work",
@@ -82,15 +82,72 @@
               "source": "https://happyhakka.moe.edu.tw/Advanced/qa_q1.html"
             }
           ]
+        },
+        {
+          "id": "verified-work",
+          "lesson": "work",
+          "meaning": "謝謝",
+          "note": "不同腔調的道謝用語可能不同。",
+          "prompt": "同事幫了你一個忙。聽錄音中的第一句，這句在說什麼？",
+          "variants": [
+            {
+              "phrase": "verified-work",
+              "accent": "dapu",
+              "text": "勞瀝",
+              "roman": "",
+              "audio": "https://happyhakka.moe.edu.tw/Advanced/sounds/qa_list/a2-3.mp3",
+              "source": "https://happyhakka.moe.edu.tw/Advanced/qa_q1.html"
+            },
+            {
+              "phrase": "verified-work",
+              "accent": "hailu",
+              "text": "承蒙你",
+              "roman": "",
+              "audio": "https://happyhakka.moe.edu.tw/Advanced/sounds/qa_list/a2-2.mp3",
+              "source": "https://happyhakka.moe.edu.tw/Advanced/qa_q1.html"
+            },
+            {
+              "phrase": "verified-work",
+              "accent": "raoping",
+              "text": "承蒙你",
+              "roman": "",
+              "audio": "https://happyhakka.moe.edu.tw/Advanced/sounds/qa_list/a2-4.mp3",
+              "source": "https://happyhakka.moe.edu.tw/Advanced/qa_q1.html"
+            },
+            {
+              "phrase": "verified-work",
+              "accent": "sixian",
+              "text": "恁仔細",
+              "roman": "",
+              "audio": "https://happyhakka.moe.edu.tw/Advanced/sounds/qa_list/a2-1.mp3",
+              "source": "https://happyhakka.moe.edu.tw/Advanced/qa_q1.html"
+            },
+            {
+              "phrase": "verified-work",
+              "accent": "south",
+              "text": "多謝",
+              "roman": "",
+              "audio": "https://happyhakka.moe.edu.tw/Advanced/sounds/qa_list/a2-6.mp3",
+              "source": "https://happyhakka.moe.edu.tw/Advanced/qa_q1.html"
+            },
+            {
+              "phrase": "verified-work",
+              "accent": "zhaoan",
+              "text": "勞力",
+              "roman": "",
+              "audio": "https://happyhakka.moe.edu.tw/Advanced/sounds/qa_list/a2-5.mp3",
+              "source": "https://happyhakka.moe.edu.tw/Advanced/qa_q1.html"
+            }
+          ]
         }
       ]
     },
     {
       "id": "family",
-      "title": "用早餐話題問候",
+      "title": "回家打招呼",
       "category": "家庭與長輩",
       "minutes": 3,
-      "scenario": "早上回家，問問長輩吃過早餐了沒。",
+      "scenario": "週末回家時大家都在客廳。聽錄音中的第二句，這句在說什麼？",
       "phrases": [
         {
           "id": "audio-family",
@@ -141,15 +198,72 @@
               "source": "https://hakkadict.moe.edu.tw/search_result/?id=22950"
             }
           ]
+        },
+        {
+          "id": "verified-family",
+          "lesson": "family",
+          "meaning": "大家好",
+          "note": "向一群家人或長輩打招呼時可以這樣說。",
+          "prompt": "週末回家時大家都在客廳。聽錄音中的第二句，這句在說什麼？",
+          "variants": [
+            {
+              "phrase": "verified-family",
+              "accent": "dapu",
+              "text": "大家好",
+              "roman": "",
+              "audio": "https://happyhakka.moe.edu.tw/Advanced/sounds/qa_list/a2-3.mp3",
+              "source": "https://happyhakka.moe.edu.tw/Advanced/qa_q1.html"
+            },
+            {
+              "phrase": "verified-family",
+              "accent": "hailu",
+              "text": "大家好",
+              "roman": "",
+              "audio": "https://happyhakka.moe.edu.tw/Advanced/sounds/qa_list/a2-2.mp3",
+              "source": "https://happyhakka.moe.edu.tw/Advanced/qa_q1.html"
+            },
+            {
+              "phrase": "verified-family",
+              "accent": "raoping",
+              "text": "大家好",
+              "roman": "",
+              "audio": "https://happyhakka.moe.edu.tw/Advanced/sounds/qa_list/a2-4.mp3",
+              "source": "https://happyhakka.moe.edu.tw/Advanced/qa_q1.html"
+            },
+            {
+              "phrase": "verified-family",
+              "accent": "sixian",
+              "text": "大家好",
+              "roman": "",
+              "audio": "https://happyhakka.moe.edu.tw/Advanced/sounds/qa_list/a2-1.mp3",
+              "source": "https://happyhakka.moe.edu.tw/Advanced/qa_q1.html"
+            },
+            {
+              "phrase": "verified-family",
+              "accent": "south",
+              "text": "大家好",
+              "roman": "",
+              "audio": "https://happyhakka.moe.edu.tw/Advanced/sounds/qa_list/a2-6.mp3",
+              "source": "https://happyhakka.moe.edu.tw/Advanced/qa_q1.html"
+            },
+            {
+              "phrase": "verified-family",
+              "accent": "zhaoan",
+              "text": "大家好",
+              "roman": "",
+              "audio": "https://happyhakka.moe.edu.tw/Advanced/sounds/qa_list/a2-5.mp3",
+              "source": "https://happyhakka.moe.edu.tw/Advanced/qa_q1.html"
+            }
+          ]
         }
       ]
     },
     {
       "id": "life",
-      "title": "市場買魚",
+      "title": "市場道別",
       "category": "生活消費",
       "minutes": 3,
-      "scenario": "在市場看到新鮮的魚，試著用客語說說。",
+      "scenario": "熟客要離開了。聽錄音中的第三句，這句在說什麼？",
       "phrases": [
         {
           "id": "audio-life",
@@ -200,15 +314,72 @@
               "source": "https://happyhakka.moe.edu.tw/Advanced/qa_q1.html"
             }
           ]
+        },
+        {
+          "id": "verified-life",
+          "lesson": "life",
+          "meaning": "下次再來玩",
+          "note": "離開前可以用這句話表達期待再見。",
+          "prompt": "熟客要離開了。聽錄音中的第三句，這句在說什麼？",
+          "variants": [
+            {
+              "phrase": "verified-life",
+              "accent": "dapu",
+              "text": "正來尞",
+              "roman": "",
+              "audio": "https://happyhakka.moe.edu.tw/Advanced/sounds/qa_list/a2-3.mp3",
+              "source": "https://happyhakka.moe.edu.tw/Advanced/qa_q1.html"
+            },
+            {
+              "phrase": "verified-life",
+              "accent": "hailu",
+              "text": "正來尞",
+              "roman": "",
+              "audio": "https://happyhakka.moe.edu.tw/Advanced/sounds/qa_list/a2-2.mp3",
+              "source": "https://happyhakka.moe.edu.tw/Advanced/qa_q1.html"
+            },
+            {
+              "phrase": "verified-life",
+              "accent": "raoping",
+              "text": "正來尞",
+              "roman": "",
+              "audio": "https://happyhakka.moe.edu.tw/Advanced/sounds/qa_list/a2-4.mp3",
+              "source": "https://happyhakka.moe.edu.tw/Advanced/qa_q1.html"
+            },
+            {
+              "phrase": "verified-life",
+              "accent": "sixian",
+              "text": "正來尞",
+              "roman": "",
+              "audio": "https://happyhakka.moe.edu.tw/Advanced/sounds/qa_list/a2-1.mp3",
+              "source": "https://happyhakka.moe.edu.tw/Advanced/qa_q1.html"
+            },
+            {
+              "phrase": "verified-life",
+              "accent": "south",
+              "text": "正來尞",
+              "roman": "",
+              "audio": "https://happyhakka.moe.edu.tw/Advanced/sounds/qa_list/a2-6.mp3",
+              "source": "https://happyhakka.moe.edu.tw/Advanced/qa_q1.html"
+            },
+            {
+              "phrase": "verified-life",
+              "accent": "zhaoan",
+              "text": "正來尞",
+              "roman": "",
+              "audio": "https://happyhakka.moe.edu.tw/Advanced/sounds/qa_list/a2-5.mp3",
+              "source": "https://happyhakka.moe.edu.tw/Advanced/qa_q1.html"
+            }
+          ]
         }
       ]
     },
     {
       "id": "exam",
-      "title": "表達口渴",
+      "title": "認證暖身：三句聽辨",
       "category": "認證暖身",
       "minutes": 3,
-      "scenario": "用一句完整的客語句子表達需求。",
+      "scenario": "聽完三句，選出錄音中的順序。",
       "phrases": [
         {
           "id": "audio-exam",
@@ -256,6 +427,63 @@
               "text": "大家好",
               "roman": "",
               "audio": "",
+              "source": "https://happyhakka.moe.edu.tw/Advanced/qa_q1.html"
+            }
+          ]
+        },
+        {
+          "id": "verified-exam",
+          "lesson": "exam",
+          "meaning": "先道謝，再打招呼，最後道別",
+          "note": "能辨認三個日常用語，就試著照順序跟讀。",
+          "prompt": "聽完三句，選出錄音中的順序。",
+          "variants": [
+            {
+              "phrase": "verified-exam",
+              "accent": "dapu",
+              "text": "勞瀝、大家好、正來尞。",
+              "roman": "",
+              "audio": "https://happyhakka.moe.edu.tw/Advanced/sounds/qa_list/a2-3.mp3",
+              "source": "https://happyhakka.moe.edu.tw/Advanced/qa_q1.html"
+            },
+            {
+              "phrase": "verified-exam",
+              "accent": "hailu",
+              "text": "承蒙你、大家好、正來尞。",
+              "roman": "",
+              "audio": "https://happyhakka.moe.edu.tw/Advanced/sounds/qa_list/a2-2.mp3",
+              "source": "https://happyhakka.moe.edu.tw/Advanced/qa_q1.html"
+            },
+            {
+              "phrase": "verified-exam",
+              "accent": "raoping",
+              "text": "承蒙你、大家好、正來尞。",
+              "roman": "",
+              "audio": "https://happyhakka.moe.edu.tw/Advanced/sounds/qa_list/a2-4.mp3",
+              "source": "https://happyhakka.moe.edu.tw/Advanced/qa_q1.html"
+            },
+            {
+              "phrase": "verified-exam",
+              "accent": "sixian",
+              "text": "恁仔細、大家好、正來尞。",
+              "roman": "",
+              "audio": "https://happyhakka.moe.edu.tw/Advanced/sounds/qa_list/a2-1.mp3",
+              "source": "https://happyhakka.moe.edu.tw/Advanced/qa_q1.html"
+            },
+            {
+              "phrase": "verified-exam",
+              "accent": "south",
+              "text": "多謝、大家好、正來尞。",
+              "roman": "",
+              "audio": "https://happyhakka.moe.edu.tw/Advanced/sounds/qa_list/a2-6.mp3",
+              "source": "https://happyhakka.moe.edu.tw/Advanced/qa_q1.html"
+            },
+            {
+              "phrase": "verified-exam",
+              "accent": "zhaoan",
+              "text": "勞力、大家好、正來尞。",
+              "roman": "",
+              "audio": "https://happyhakka.moe.edu.tw/Advanced/sounds/qa_list/a2-5.mp3",
               "source": "https://happyhakka.moe.edu.tw/Advanced/qa_q1.html"
             }
           ]

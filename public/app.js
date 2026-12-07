@@ -171,7 +171,7 @@ function practice(lesson, requested, review = null) {
   const start = Date.now();
   const attemptId = crypto.randomUUID();
   const phrase = lesson.phrases.find(item => item.id === review?.phrase) ??
-    lesson.phrases.find(item => item.variants.some(variant => variant.audio)) ?? lesson.phrases[0];
+    lesson.phrases.find(item => item.id.startsWith('verified-')) ?? lesson.phrases[0];
   const preferred = requested ?? state.today?.settings?.accent ?? 'sixian';
   const variant = phrase.variants.find(item => item.accent === preferred) ?? phrase.variants[0];
   const content = panel();
@@ -180,7 +180,8 @@ function practice(lesson, requested, review = null) {
   content.append(button('返回課程', home, 'quiet'), node('h1', lesson.title), node('p', variant.audio ? phrase.prompt : lesson.scenario), accentLabel);
   if (preferred !== variant.accent) content.append(node('p', '主修腔調教材準備中，本篇提供' + accentName(variant.accent) + '練習。'));
   const audioStatus = node('p', '', { role: 'status' });
-  const source = node('a', variant.audio ? '音源：哈客網路學院' : '到教育部網站試聽', { href: variant.source, target: '_blank', rel: 'noopener', class: 'button quiet' });
+  const sourceName = new URL(variant.source).hostname === 'happyhakka.moe.edu.tw' ? '教育部臺灣客語拼音學習網' : '哈客網路學院';
+  const source = node('a', variant.audio ? '音源：' + sourceName : '到教育部網站試聽', { href: variant.source, target: '_blank', rel: 'noopener', class: 'button quiet' });
   const phraseLine = node('p', variant.text + (variant.roman ? ' · ' + variant.roman : ''));
   phraseLine.hidden = Boolean(variant.audio);
   const legend = node('legend', variant.audio ? '聽音選義' : '看句選義');
@@ -195,7 +196,9 @@ function practice(lesson, requested, review = null) {
 
   const answer = node('fieldset');
   answer.append(legend);
-  const choices = [phrase.meaning, '請稍等一下', '今天休息'].sort((a, b) => a.localeCompare(b, 'zh-Hant'));
+  const distractors = phrase.id === 'verified-exam' ? ['先打招呼，再道別，最後道謝', '先道別，再道謝，最後打招呼'] :
+    ['請稍等一下', '今天休息'];
+  const choices = [phrase.meaning, ...distractors].sort((a, b) => a.localeCompare(b, 'zh-Hant'));
   for (const choice of choices) {
     const label = node('label');
     label.append(node('input', '', { type: 'radio', name: 'answer', value: choice }), document.createTextNode(choice));
