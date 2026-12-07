@@ -2,6 +2,7 @@ const view = document.querySelector('#view');
 const status = document.querySelector('#status');
 const settingsButton = document.querySelector('#settings');
 const state = { catalog: null, today: null };
+let browserStore;
 let disposePractice = () => {};
 
 function node(tag, text, attrs = {}) {
@@ -31,11 +32,23 @@ function show(...elements) {
 }
 
 async function api(path, method = 'GET', body) {
+  if (browserStore) return browserStore(path, body);
   const response = await fetch('/api/' + path, {
     method,
     ...(body && { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
   });
   const data = await response.json();
+  if (path === 'catalog' && response.status === 503 && data.code === 'DATABASE_NOT_CONFIGURED') {
+    const [{ createBrowserStore }, catalog] = await Promise.all([
+      import('/browser-store.js'),
+      fetch('/catalog.json').then(result => {
+        if (!result.ok) throw new Error('暫時無法載入教材。');
+        return result.json();
+      })
+    ]);
+    browserStore = createBrowserStore(catalog, localStorage);
+    return catalog;
+  }
   if (!response.ok) throw new Error(data.error);
   return data;
 }
@@ -68,7 +81,9 @@ function settings() {
   const [speakLabel, speak] = select('口說程度', levels, previous.speaking);
   const [minutesLabel, minutes] = select('每日目標', [3, 5, 10].map(time => [time, time + ' 分鐘']), previous.minutes);
   const submit = node('button', '儲存設定', { type: 'submit' });
-  form.append(node('h1', '學習設定'), accentLabel, listenLabel, speakLabel, minutesLabel, row(submit, button('返回課程', home, 'quiet')));
+  form.append(node('h1', '學習設定'));
+  if (browserStore) form.append(node('p', '進度保存在這個瀏覽器。'));
+  form.append(accentLabel, listenLabel, speakLabel, minutesLabel, row(submit, button('返回課程', home, 'quiet')));
   form.addEventListener('submit', async event => {
     event.preventDefault();
     submit.disabled = true;
@@ -90,6 +105,7 @@ function home() {
     hero.append(node('p', accentName(today.settings.accent) + '主修 · 每日 ' + today.settings.minutes +
       ' 分鐘 · 連續學習 ' + today.streak + ' 天'));
   }
+  if (browserStore) hero.append(node('p', '進度保存在這個瀏覽器。'));
   const queue = today?.due ?? [];
   const first = queue[0];
   const target = first && state.catalog.lessons.find(lesson => lesson.phrases.some(phrase => phrase.id === first.phrase));

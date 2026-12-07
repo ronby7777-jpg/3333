@@ -1,5 +1,5 @@
-const cacheName = 'hakkamicro-1';
-const shell = ['/', '/app.js', '/style.css', '/app.webmanifest', '/icon-192.png', '/icon-512.png'];
+const cacheName = 'hakkamicro-2';
+const shell = ['/', '/app.js', '/style.css', '/app.webmanifest', '/icon-192.png', '/icon-512.png', '/browser-store.js', '/catalog.json'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(shell)));
 });
