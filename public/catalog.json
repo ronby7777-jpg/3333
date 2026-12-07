@@ -1,1 +1,266 @@
-{"accents":[{"id":"sixian","label":"四縣"},{"id":"hailu","label":"海陸"},{"id":"south","label":"南四縣（六堆）"},{"id":"dapu","label":"大埔"},{"id":"raoping","label":"饒平"},{"id":"zhaoan","label":"詔安"}],"lessons":[{"id":"work","title":"在茶水間道謝","category":"職場日常","minutes":3,"scenario":"同事幫你拿了杯咖啡。試著用客語道聲謝。","phrases":[{"id":"thanks","lesson":"work","meaning":"謝謝","note":"不同腔調可能用不同詞來道謝。","prompt":"同事幫了你一個忙，你會怎麼回應？","variants":[{"phrase":"thanks","accent":"hailu","text":"承蒙你","roman":"shin mung ngi","audio":null,"source":"https://happyhakka.moe.edu.tw/Advanced/qa_q1.html"},{"phrase":"thanks","accent":"sixian","text":"恁仔細","roman":"anˋ ziiˋ se","audio":null,"source":"https://happyhakka.moe.edu.tw/Advanced/qa_q1.html"}]}]},{"id":"family","title":"回家先問候","category":"家庭與長輩","minutes":3,"scenario":"週末回家，碰到正在準備午餐的長輩。","phrases":[{"id":"meal","lesson":"family","meaning":"吃飽了嗎？","note":"也可以作為熟人見面的招呼。","prompt":"在午餐時間見到長輩，你會怎麼問候？","variants":[{"phrase":"meal","accent":"hailu","text":"食飽吂？","roman":"shidˋ bauˊ mang","audio":null,"source":"https://hakkadict.moe.edu.tw/search_result/?id=22950"},{"phrase":"meal","accent":"sixian","text":"食飽吂？","roman":"siid bauˋ mangˇ","audio":null,"source":"https://hakkadict.moe.edu.tw/search_result/?id=22950"}]}]},{"id":"life","title":"離開市場前道別","category":"生活消費","minutes":3,"scenario":"逛完市場，要和熟識的攤商道別。","phrases":[{"id":"bye","lesson":"life","meaning":"下次再來玩","note":"離開前用這句話表達再次見面的期待。","prompt":"熟客要離開了，試著邀請對方下次再來。","variants":[{"phrase":"bye","accent":"hailu","text":"正來尞","roman":"","audio":"","source":"https://happyhakka.moe.edu.tw/Advanced/qa_q1.html"},{"phrase":"bye","accent":"sixian","text":"正來尞","roman":"","audio":"","source":"https://happyhakka.moe.edu.tw/Advanced/qa_q1.html"}]}]},{"id":"exam","title":"開場先打招呼","category":"認證暖身","minutes":3,"scenario":"想像你要向同組的考生打招呼。","phrases":[{"id":"hello","lesson":"exam","meaning":"大家好","note":"適合對一群人打招呼。","prompt":"簡短自我介紹之前，先跟大家打聲招呼。","variants":[{"phrase":"hello","accent":"hailu","text":"大家好","roman":"","audio":"","source":"https://happyhakka.moe.edu.tw/Advanced/qa_q1.html"},{"phrase":"hello","accent":"sixian","text":"大家好","roman":"","audio":"","source":"https://happyhakka.moe.edu.tw/Advanced/qa_q1.html"}]}]}]}
+{
+  "accents": [
+    {
+      "id": "sixian",
+      "label": "四縣"
+    },
+    {
+      "id": "hailu",
+      "label": "海陸"
+    },
+    {
+      "id": "south",
+      "label": "南四縣（六堆）"
+    },
+    {
+      "id": "dapu",
+      "label": "大埔"
+    },
+    {
+      "id": "raoping",
+      "label": "饒平"
+    },
+    {
+      "id": "zhaoan",
+      "label": "詔安"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "work",
+      "title": "揪同事來聚餐",
+      "category": "職場日常",
+      "minutes": 3,
+      "scenario": "午休前，邀同事一起去聚餐。",
+      "phrases": [
+        {
+          "id": "audio-work",
+          "lesson": "work",
+          "meaning": "大家一起去聚餐。",
+          "note": "「共下」表示一起。",
+          "prompt": "午休前，你想邀同事一起去聚餐。",
+          "variants": [
+            {
+              "phrase": "audio-work",
+              "accent": "hailu",
+              "text": "大家共下來去打鬥敘。",
+              "roman": "tai+ gaˋ kiung+ ha+ loi hiˇ daˊ deuˇ siˇ。",
+              "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/1/2/11.mp3",
+              "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=1&v=1&d=2"
+            },
+            {
+              "phrase": "audio-work",
+              "accent": "sixian",
+              "text": "大家共下來去打鬥敘。",
+              "roman": "tai gaˊ kiung ha loiˇ hi daˋ deu xi。",
+              "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/1/1/11.mp3",
+              "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=1&v=1&d=1"
+            }
+          ]
+        },
+        {
+          "id": "thanks",
+          "lesson": "work",
+          "meaning": "謝謝",
+          "note": "不同腔調可能用不同詞來道謝。",
+          "prompt": "同事幫了你一個忙，你會怎麼回應？",
+          "variants": [
+            {
+              "phrase": "thanks",
+              "accent": "hailu",
+              "text": "承蒙你",
+              "roman": "shin mung ngi",
+              "audio": null,
+              "source": "https://happyhakka.moe.edu.tw/Advanced/qa_q1.html"
+            },
+            {
+              "phrase": "thanks",
+              "accent": "sixian",
+              "text": "恁仔細",
+              "roman": "anˋ ziiˋ se",
+              "audio": null,
+              "source": "https://happyhakka.moe.edu.tw/Advanced/qa_q1.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "family",
+      "title": "用早餐話題問候",
+      "category": "家庭與長輩",
+      "minutes": 3,
+      "scenario": "早上回家，問問長輩吃過早餐了沒。",
+      "phrases": [
+        {
+          "id": "audio-family",
+          "lesson": "family",
+          "meaning": "你吃早餐了沒？",
+          "note": "「食朝」是吃早餐。",
+          "prompt": "早上回家，試著問長輩有沒有吃早餐。",
+          "variants": [
+            {
+              "phrase": "audio-family",
+              "accent": "hailu",
+              "text": "你食朝吂？",
+              "roman": "ngi shidˋ zhauˋ mang？",
+              "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/1/2/1.mp3",
+              "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=1&v=1&d=2"
+            },
+            {
+              "phrase": "audio-family",
+              "accent": "sixian",
+              "text": "你食朝吂？",
+              "roman": "nˇ siid zeuˊ mangˇ？",
+              "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/1/1/1.mp3",
+              "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=1&v=1&d=1"
+            }
+          ]
+        },
+        {
+          "id": "meal",
+          "lesson": "family",
+          "meaning": "吃飽了嗎？",
+          "note": "也可以作為熟人見面的招呼。",
+          "prompt": "在午餐時間見到長輩，你會怎麼問候？",
+          "variants": [
+            {
+              "phrase": "meal",
+              "accent": "hailu",
+              "text": "食飽吂？",
+              "roman": "shidˋ bauˊ mang",
+              "audio": null,
+              "source": "https://hakkadict.moe.edu.tw/search_result/?id=22950"
+            },
+            {
+              "phrase": "meal",
+              "accent": "sixian",
+              "text": "食飽吂？",
+              "roman": "siid bauˋ mangˇ",
+              "audio": null,
+              "source": "https://hakkadict.moe.edu.tw/search_result/?id=22950"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "life",
+      "title": "市場買魚",
+      "category": "生活消費",
+      "minutes": 3,
+      "scenario": "在市場看到新鮮的魚，試著用客語說說。",
+      "phrases": [
+        {
+          "id": "audio-life",
+          "lesson": "life",
+          "meaning": "這條魚很新鮮！",
+          "note": "買魚時可用「萋」來說新鮮。",
+          "prompt": "在市場看到新鮮的魚，你會怎麼說？",
+          "variants": [
+            {
+              "phrase": "audio-life",
+              "accent": "hailu",
+              "text": "這尾魚仔當萋！",
+              "roman": "liaˊ mui ng er dongˋ ciˋ！",
+              "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/1/2/15.mp3",
+              "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=1&v=1&d=2"
+            },
+            {
+              "phrase": "audio-life",
+              "accent": "sixian",
+              "text": "這尾魚仔當萋！",
+              "roman": "iaˋ miˊ ngˇ eˋ dongˊ qiˊ！",
+              "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/1/1/15.mp3",
+              "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=1&v=1&d=1"
+            }
+          ]
+        },
+        {
+          "id": "bye",
+          "lesson": "life",
+          "meaning": "下次再來玩",
+          "note": "離開前用這句話表達再次見面的期待。",
+          "prompt": "熟客要離開了，試著邀請對方下次再來。",
+          "variants": [
+            {
+              "phrase": "bye",
+              "accent": "hailu",
+              "text": "正來尞",
+              "roman": "",
+              "audio": "",
+              "source": "https://happyhakka.moe.edu.tw/Advanced/qa_q1.html"
+            },
+            {
+              "phrase": "bye",
+              "accent": "sixian",
+              "text": "正來尞",
+              "roman": "",
+              "audio": "",
+              "source": "https://happyhakka.moe.edu.tw/Advanced/qa_q1.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exam",
+      "title": "表達口渴",
+      "category": "認證暖身",
+      "minutes": 3,
+      "scenario": "用一句完整的客語句子表達需求。",
+      "phrases": [
+        {
+          "id": "audio-exam",
+          "lesson": "exam",
+          "meaning": "我口渴，想喝茶。",
+          "note": "「食茶」是喝茶。",
+          "prompt": "試著用一句話表達口渴，想喝茶。",
+          "variants": [
+            {
+              "phrase": "audio-exam",
+              "accent": "hailu",
+              "text": "𠊎嘴渴，想食茶。",
+              "roman": "ngai zhoiˇ hod，siongˊ shidˋ ca。",
+              "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/1/2/16.mp3",
+              "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=1&v=1&d=2"
+            },
+            {
+              "phrase": "audio-exam",
+              "accent": "sixian",
+              "text": "𠊎嘴燥，想食茶。",
+              "roman": "ngaiˇ zoi zauˊ，xiongˋ siid caˇ。",
+              "audio": "https://elearning.hakka.gov.tw/hakka/files/living_sentences/practice/1/1/16.mp3",
+              "source": "https://elearning.hakka.gov.tw/hakka/living-sentence?c=1&v=1&d=1"
+            }
+          ]
+        },
+        {
+          "id": "hello",
+          "lesson": "exam",
+          "meaning": "大家好",
+          "note": "適合對一群人打招呼。",
+          "prompt": "簡短自我介紹之前，先跟大家打聲招呼。",
+          "variants": [
+            {
+              "phrase": "hello",
+              "accent": "hailu",
+              "text": "大家好",
+              "roman": "",
+              "audio": "",
+              "source": "https://happyhakka.moe.edu.tw/Advanced/qa_q1.html"
+            },
+            {
+              "phrase": "hello",
+              "accent": "sixian",
+              "text": "大家好",
+              "roman": "",
+              "audio": "",
+              "source": "https://happyhakka.moe.edu.tw/Advanced/qa_q1.html"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

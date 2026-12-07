@@ -59,7 +59,7 @@ async function openDatabase(url, path) {
       if (url) await run('SELECT pg_advisory_xact_lock(20380109)');
       await run('CREATE TABLE IF NOT EXISTS migrations (name TEXT PRIMARY KEY)');
     });
-    for (const file of ['001.sql', '002-seed.sql']) {
+    for (const file of ['001.sql', '002-seed.sql', '003-audio.sql']) {
       const sql = await readFile(resolve(root, 'db', file), 'utf8');
       await transaction(async (q, run) => {
         if (url) await run('SELECT pg_advisory_xact_lock(20380109)');

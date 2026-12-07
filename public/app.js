@@ -69,6 +69,7 @@ const row = (...items) => {
   return container;
 };
 const accentName = id => state.catalog.accents.find(accent => accent.id === id)?.label ?? id;
+const accentSamples = ['sixian', 'hailu', 'dapu', 'raoping', 'zhaoan', 'south'];
 
 function settings() {
   if (!state.catalog) return;
@@ -112,7 +113,7 @@ function home() {
   const recommended = state.catalog.lessons[(today?.streak ?? 0) % state.catalog.lessons.length];
   hero.append(row(
     button('今日微任務', () => practice(recommended)),
-    button('跨腔調練習', () => practice(state.catalog.lessons[0], 'sixian', null, true), 'quiet'),
+    button('跨腔調練習', accentPractice, 'quiet'),
     ...(target ? [button('快速複習 · ' + queue.length, () => practice(target, first.accent, first))] : [])
   ));
   const library = node('section');
@@ -135,34 +136,65 @@ function home() {
   show(hero, library, record);
 }
 
-function practice(lesson, requested, review = null, compare = false) {
+function audioPlayer(url, label, onError) {
+  const audio = node('audio', '', { controls: '', src: url, preload: 'none', 'aria-label': label });
+  audio.addEventListener('error', onError);
+  const speed = button('慢速 0.75×', () => {
+    audio.playbackRate = audio.playbackRate === 1 ? .75 : 1;
+    speed.textContent = audio.playbackRate === 1 ? '慢速 0.75×' : '切回原速 1×';
+  }, 'quiet');
+  return row(audio, speed);
+}
+
+function accentPractice() {
+  const content = panel();
+  content.append(button('返回課程', home, 'quiet'), node('h1', '六腔對照試聽'),
+    node('p', '依序聽各腔調的道謝、招呼和道別。'));
+  const [label, accent] = select('試聽腔調', accentSamples.map(id => [id, accentName(id)]), state.today?.settings?.accent);
+  const player = node('div', '', { class: 'stack' });
+  const source = node('a', '來源：教育部臺灣客語拼音學習網', { href: 'https://happyhakka.moe.edu.tw/Advanced/qa_q1.html', target: '_blank', rel: 'noopener' });
+  const transcript = ['恁仔細', '承蒙你', '勞瀝', '承蒙你', '勞力', '多謝'];
+  function update() {
+    const index = accentSamples.indexOf(accent.value);
+    const message = node('p', '', { role: 'status' });
+    player.replaceChildren(audioPlayer('https://happyhakka.moe.edu.tw/Advanced/sounds/qa_list/a2-' + (index + 1) + '.mp3',
+      accentName(accent.value) + '示範', () => { message.textContent = '音檔暫時無法播放，請前往來源頁試聽。'; }),
+    node('p', transcript[index] + ' · 大家好 · 正來尞'), message);
+  }
+  accent.addEventListener('change', update);
+  update();
+  content.append(label, player, source);
+  show(content);
+}
+
+function practice(lesson, requested, review = null) {
   const start = Date.now();
   const attemptId = crypto.randomUUID();
-  const phrase = lesson.phrases.find(item => item.id === review?.phrase) ?? lesson.phrases[0];
+  const phrase = lesson.phrases.find(item => item.id === review?.phrase) ??
+    lesson.phrases.find(item => item.variants.some(variant => variant.audio)) ?? lesson.phrases[0];
   const preferred = requested ?? state.today?.settings?.accent ?? 'sixian';
   const variant = phrase.variants.find(item => item.accent === preferred) ?? phrase.variants[0];
   const content = panel();
   const [accentLabel, accent] = select('本次練習腔調', phrase.variants.map(item => [item.accent, accentName(item.accent)]), variant.accent);
-  accent.addEventListener('change', () => practice(lesson, accent.value, review, compare));
-  content.append(button('返回課程', home, 'quiet'), node('h1', lesson.title), node('p', lesson.scenario), accentLabel);
+  accent.addEventListener('change', () => practice(lesson, accent.value, review));
+  content.append(button('返回課程', home, 'quiet'), node('h1', lesson.title), node('p', variant.audio ? phrase.prompt : lesson.scenario), accentLabel);
   if (preferred !== variant.accent) content.append(node('p', '主修腔調教材準備中，本篇提供' + accentName(variant.accent) + '練習。'));
-  if (compare) {
-    const list = node('ul');
-    for (const option of phrase.variants) list.append(node('li', accentName(option.accent) + ' · ' + option.text + (option.roman ? ' · ' + option.roman : '')));
-    content.append(list);
-  }
-  const audio = variant.audio ? node('audio', '', { controls: '', src: variant.audio, preload: 'none', 'aria-label': '客語發音示範' }) : null;
-  if (audio) {
-    content.append(row(audio, button('原速', () => { audio.playbackRate = 1; }, 'quiet'),
-      button('慢速', () => { audio.playbackRate = .75; }, 'quiet')));
-  }
-  const source = node('a', '到教育部網站試聽', { href: variant.source, target: '_blank', rel: 'noopener', class: 'button quiet' });
+  const audioStatus = node('p', '', { role: 'status' });
+  const source = node('a', variant.audio ? '音源：哈客網路學院' : '到教育部網站試聽', { href: variant.source, target: '_blank', rel: 'noopener', class: 'button quiet' });
   const phraseLine = node('p', variant.text + (variant.roman ? ' · ' + variant.roman : ''));
-  phraseLine.hidden = Boolean(audio);
+  phraseLine.hidden = Boolean(variant.audio);
+  const legend = node('legend', variant.audio ? '聽音選義' : '看句選義');
+  if (variant.audio) {
+    content.append(audioPlayer(variant.audio, accentName(variant.accent) + '示範', () => {
+      audioStatus.textContent = '音檔暫時無法播放，可以改做看句選義。';
+      phraseLine.hidden = false;
+      legend.textContent = '看句選義';
+    }), audioStatus);
+  }
   content.append(row(source, button('顯示客語文字', () => { phraseLine.hidden = false; }, 'quiet')), phraseLine);
 
   const answer = node('fieldset');
-  answer.append(node('legend', audio ? '聽音選義' : '看句選義'));
+  answer.append(legend);
   const choices = [phrase.meaning, '請稍等一下', '今天休息'].sort((a, b) => a.localeCompare(b, 'zh-Hant'));
   for (const choice of choices) {
     const label = node('label');
@@ -182,6 +214,7 @@ function practice(lesson, requested, review = null, compare = false) {
   const hint = node('p', variant.text + (variant.roman ? ' · ' + variant.roman : ''));
   hint.hidden = true;
   speak.append(button('查看回覆提示', () => { hint.hidden = false; }, 'quiet'), hint);
+  if (variant.audio) speak.append(audioPlayer(variant.audio, '跟讀示範', () => { hint.hidden = false; }));
   const [ratingLabel, rating] = select('口說自評', [['', '跳過口說'], ['0', '還需要練習'], ['1', '能自己說出來']], '');
   const cleanupRecorder = addRecorder(speak);
   const save = button('完成練習', async () => {
